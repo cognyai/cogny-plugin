@@ -1,0 +1,10 @@
+{
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "matcher": "*",
+      "commands": [],
+      "description": "Cogny session start — checks for API key configuration"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cogny__get_queue_status",
+      "mcp__cogny__get_next_task",
+      "mcp__cogny__complete_task",
+      "mcp__cogny__heartbeat",
+      "mcp__cogny__list_findings",
+      "mcp__cogny__get_finding",
+      "mcp__cogny__update_finding_status",
+      "mcp__cogny__create_finding",
+      "mcp__cogny__google_ads__tool_list_accessible_accounts",
+      "mcp__cogny__google_ads__tool_execute_gaql",
+      "mcp__cogny__google_ads__tool_get_gaql_doc",
+      "mcp__cogny__google_ads__tool_get_reporting_view_doc",
+      "mcp__cogny__google_ads__tool_list_audience_segments",
+      "mcp__cogny__google_ads__tool_search_geo_targets",
+      "mcp__cogny__google_ads__tool_generate_keyword_ideas",
+      "mcp__cogny__meta_ads__tool_list_ad_accounts",
+      "mcp__cogny__meta_ads__tool_get_campaigns",
+      "mcp__cogny__meta_ads__tool_get_ad_sets",
+      "mcp__cogny__meta_ads__tool_get_ads",
+      "mcp__cogny__meta_ads__tool_get_insights",
+      "mcp__cogny__meta_ads__tool_get_pixels",
+      "mcp__cogny__meta_ads__tool_get_custom_audiences",
+      "mcp__cogny__meta_ads__tool_get_facebook_pages",
+      "mcp__cogny__search_console__*",
+      "mcp__cogny__ga4__*"
+    ]
+  },
+  "env": {
+    "COGNY_API_KEY": {
+      "description": "Your Cogny API key. Get one at https://cogny.com/agent",
+      "required": true
+    }
+  }
+}
