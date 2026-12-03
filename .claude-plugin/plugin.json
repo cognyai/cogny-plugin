@@ -1,27 +1,16 @@
 {
   "name": "cogny",
-  "version": "1.0.0",
-  "description": "AI marketing agent — connect Google Ads, Meta Ads, and Search Console to Claude Code via hosted MCP servers. Analyze, strategize, and execute ad optimizations.",
+  "version": "2.0.0",
+  "description": "Marketing for your AI agent: the Cogny MCP server (one OAuth sign-in to Google Ads, Meta Ads, GA4, Search Console and 100+ marketing tools) plus skills for audits, SEO and research. Every change your agent makes is recorded and measured.",
   "author": {
-    "name": "Cogny AI",
-    "email": "hello@cogny.com",
+    "name": "Cogny",
+    "email": "support@cogny.com",
     "url": "https://cogny.com"
   },
-  "homepage": "https://cogny.com/agent",
-  "repository": "https://github.com/cognyai/cogny-claude-code-plugin",
+  "homepage": "https://cogny.com/docs/mcp",
+  "repository": "https://github.com/cognyai/cogny-plugin",
   "license": "MIT",
-  "keywords": [
-    "marketing",
-    "google-ads",
-    "meta-ads",
-    "search-console",
-    "seo",
-    "ppc",
-    "mcp",
-    "advertising",
-    "analytics"
-  ],
+  "keywords": ["marketing", "google-ads", "meta-ads", "ga4", "search-console", "seo", "analytics", "mcp"],
   "skills": "./skills/",
-  "hooks": "./hooks/hooks.json",
   "mcpServers": "./.mcp.json"
 }

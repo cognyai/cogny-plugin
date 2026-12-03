@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cogny",
+  "version": "2.0.0",
+  "description": "Marketing for your AI agent: the Cogny MCP server (one OAuth sign-in to Google Ads, Meta Ads, GA4, Search Console and 100+ marketing tools) plus skills for audits, SEO and research. Every change your agent makes is recorded and measured.",
+  "author": {
+    "name": "Cogny",
+    "email": "support@cogny.com",
+    "url": "https://cogny.com"
+  },
+  "homepage": "https://cogny.com/docs/mcp",
+  "repository": "https://github.com/cognyai/cogny-plugin",
+  "license": "MIT",
+  "keywords": ["marketing", "google-ads", "meta-ads", "ga4", "search-console", "seo", "analytics", "mcp"]
+}

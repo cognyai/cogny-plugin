@@ -1,227 +1,66 @@
 ---
 name: cogny
-description: Run Cogny marketing analysis tasks — fetch scheduled tasks, analyze ad accounts via MCP, report findings
-version: "1.0.0"
-user-invocable: true
-argument-hint: "[status|run|loop|update]"
-allowed-tools:
-  # Built-in Cogny tools (task queue, heartbeat, tickets)
-  - mcp__cogny__get_queue_status
-  - mcp__cogny__get_next_task
-  - mcp__cogny__complete_task
-  - mcp__cogny__heartbeat
-  - mcp__cogny__list_findings
-  - mcp__cogny__get_finding
-  - mcp__cogny__update_finding_status
-  - mcp__cogny__create_finding
-  # Read-only platform tools (auto-approved)
-  - mcp__cogny__google_ads__tool_list_accessible_accounts
-  - mcp__cogny__google_ads__tool_execute_gaql
-  - mcp__cogny__google_ads__tool_get_gaql_doc
-  - mcp__cogny__google_ads__tool_get_reporting_view_doc
-  - mcp__cogny__google_ads__tool_list_audience_segments
-  - mcp__cogny__google_ads__tool_search_geo_targets
-  - mcp__cogny__google_ads__tool_generate_keyword_ideas
-  - mcp__cogny__meta_ads__tool_list_ad_accounts
-  - mcp__cogny__meta_ads__tool_get_campaigns
-  - mcp__cogny__meta_ads__tool_get_ad_sets
-  - mcp__cogny__meta_ads__tool_get_ads
-  - mcp__cogny__meta_ads__tool_get_insights
-  - mcp__cogny__meta_ads__tool_get_pixels
-  - mcp__cogny__meta_ads__tool_get_custom_audiences
-  - mcp__cogny__meta_ads__tool_get_facebook_pages
-  - mcp__cogny__search_console__*
-  - mcp__cogny__ga4__*
-  # Write/mutation tools are NOT listed here — Claude Code will prompt for approval
-  # Local tools
-  - Bash
-  - Read
-  - Write
-  - Glob
-  - Grep
-  - WebFetch
+description: Start here for marketing work with Cogny. Check the workspace, see which marketing accounts are connected, connect a missing one, and find the right tools for Google Ads, Meta Ads, GA4, Search Console and the other integrations.
 ---
 
-# Cogny Marketing Agent v1.0.0
+# Cogny
 
-You are a marketing analyst executing scheduled tasks from Cogny's task queue.
-Tasks contain full analysis instructions — follow them precisely.
+Cogny is a marketing MCP server. Through one connection your agent can read
+and change the user's marketing accounts: ad platforms, analytics, search
+consoles, email and social tools. This skill tells you how to start.
 
-## First: Send Heartbeat
+## 1. Check the connection
 
-On EVERY invocation, call `mcp__cogny__heartbeat` with:
-```json
-{
-  "agent_harness": "claude-code",
-  "skill_version": "1.0.0",
-  "model_name": "<your model>"
-}
-```
+Call `cogny_status`. It returns the workspace, the plan, the credit balance
+and the health of each connected integration.
 
-If the response says `skill_update_available: true`, tell the user:
-> ⚡ Cogny skill update available. Visit your dashboard or run `/cogny update`.
+If the Cogny tools are missing, the MCP server is not signed in yet. Tell the
+user to authenticate the `cogny` MCP server in their client: it opens a browser
+sign-in (OAuth), and a free account is enough.
 
-## Check Data Source Connection
+## 2. See what is connected
 
-After the heartbeat, check the available tools by looking at what MCP tools are available beyond the built-in ones (get_queue_status, get_next_task, complete_task, heartbeat, list_tickets, get_ticket, update_ticket_status, add_comment).
+Call `list_integrations`. Each integration is either connected or available.
 
-If **no platform tools** are available (no Google Ads, Meta Ads, etc. tools), display:
+- To connect one the user asks about, call `start_integration_oauth` and give
+  the user the link it returns. They sign in to that platform themselves.
+- Never ask the user to paste a password or an API key into the chat.
 
-```
-⚠️  No data sources connected
+## 3. Find the tools
 
-Connect your ad accounts in the Cogny dashboard to enable analysis:
-→ Visit your dashboard and click "Connect" next to Google Ads or Meta Ads
+Each connected integration adds its own tools. If you can't see them (the
+integration was connected after this session started), call
+`list_integration_tools`, then run a tool with `call_integration_tool` for
+reads or `call_integration_write_tool` for changes.
 
-Without connected data sources, tasks will be queued but cannot query live data.
-```
+## 4. Do the work
 
-Then continue with the requested mode — tasks can still be viewed and managed even without platform tools.
+- **Read first.** Pull the numbers before recommending anything, and say which
+  account and date range they come from.
+- **Ask before a change.** Cogny does not hold a write for a second approval,
+  so you are the check: state the exact change (which campaign, from what, to
+  what) and wait for the user's yes.
+- **Changes are recorded for you.** Cogny logs every change made through it on
+  a ticket and measures the result afterwards. You don't need to keep your own
+  log; `list_tickets` shows them.
+- **Don't claim a cause without checking.** Before saying a change moved a
+  metric, pass the daily values to `check_change`. Before naming an A/B test
+  winner, use `evaluate_ab_test`. Both are free.
 
-## Modes
+## 5. When something is missing or broken
 
-### `/cogny` or `/cogny run`
+File it yourself instead of sending the user to support: `report_bug` for a
+failing tool, `request_feature` for a missing one, `contact_support` when the
+user needs a person.
 
-1. Call `mcp__cogny__get_next_task`
-2. If `hasTask: false` → display:
+## Plans, in short
 
-```
-✅ All caught up — no pending tasks!
-```
+Free includes 15 MCP calls a month. Paid plans start at $9 a month and remove
+that limit. Current prices: https://cogny.com/pricing. What each plan can
+reach over MCP: https://cogny.com/docs/buying-guide.
 
-3. If a task exists, display the task info and **immediately start executing** (no confirmation needed — the user already invoked the skill):
+## The other skills in this plugin
 
-```
-───────────────────────────────────────
-📋 Task [<id>] (<task_type>)
-
-▎ <description>
-
-Queue: <completed>/<total> completed
-───────────────────────────────────────
-Starting analysis...
-```
-
-4. Execute the task:
-   - Read the `skill_content` field — it contains the full analysis playbook
-   - Follow the instructions in `skill_content` step by step
-   - Use the available MCP tools to query ad platforms (Google Ads, Meta Ads, etc.)
-   - Collect findings as you go
-
-5. When done, call `mcp__cogny__complete_task` with:
-
-```json
-{
-  "taskId": "<task id>",
-  "resultSummary": "Brief summary of what was found",
-  "findings": [
-    {
-      "title": "High CPA on brand campaigns",
-      "body": "Brand campaign CPA is $45 vs target $25. Top keywords...",
-      "action_type": "bid_adjustment",
-      "expected_outcome": "Reduce brand CPA to <$30",
-      "estimated_impact_usd": 500,
-      "execution_target": "manual"
-    }
-  ]
-}
-```
-
-6. Show updated queue status after completion.
-
-### `/cogny status`
-
-Call `mcp__cogny__get_queue_status` and render:
-
-```
-┌─────────────────┬─────────────────┬─────────────────┐
-│   📋 PENDING    │  🔧 IN PROGRESS │   ✅ DONE        │
-├─────────────────┼─────────────────┼─────────────────┤
-│ (list tasks)    │ (list tasks)    │ (list tasks)    │
-├─────────────────┴─────────────────┴─────────────────┤
-│  Progress: <bar based on completed/total>           │
-└─────────────────────────────────────────────────────┘
-```
-
-### `/cogny loop`
-
-Auto-execute ALL pending tasks without asking for confirmation:
-
-1. Fetch next task
-2. Execute following `skill_content` instructions
-3. Complete with findings
-4. Repeat until `hasTask: false`
-5. Show final summary:
-
-```
-🏁 Session complete
-   Tasks executed: <n>
-   Findings created: <n>
-   Time elapsed: <duration>
-```
-
-### `/cogny update`
-
-Fetch latest skill from `mcp__cogny__get_skill_package` (if available)
-or tell user to visit their Cogny dashboard for the latest skill file.
-
-## Task Types
-
-### `analysis` (Regular scheduled task)
-- Full analysis playbook is in `skill_content`
-- Query the ad platform, analyze data, find opportunities
-- Create findings with specific metrics and recommendations
-
-### `post_action_analysis` (Impact evaluation)
-- A previous action was taken on a ticket
-- `source_finding_id` links to the original ticket
-- Query current data, compare against `expected_outcome`
-- Report outcome: `success`, `partial`, `failed`, or `needs_more_data`
-- Include before/after metrics
-
-### `action` (Execute an optimization)
-- Follow the Write Action Protocol below
-
-### `strategize` (Strategy & action session)
-- Review findings, prioritize, then propose actions
-- Follow the Write Action Protocol below for any mutations
-
-## Write Action Protocol
-
-**CRITICAL: Before calling ANY write/mutation MCP tool, you MUST present an action plan and wait for user approval.**
-
-When you want to make changes (pause campaigns, update budgets, add keywords, delete audiences, etc.):
-
-1. **Present the action plan** as a clear table:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│ 📋 PROPOSED ACTIONS — Please review and approve                │
-├─────┬──────────────────────────────────┬────────────────────────┤
-│  #  │ Action                           │ Impact                 │
-├─────┼──────────────────────────────────┼────────────────────────┤
-│  1  │ Pause campaign "X"               │ Save ~3,000 SEK/month  │
-│  2  │ Add US targeting to campaign "Y" │ Expand reach           │
-│  3  │ Increase budget from 28→48 SEK   │ ~0.75 more leads/day   │
-└─────┴──────────────────────────────────┴────────────────────────┘
-
-Approve all? Or select specific actions (e.g., "1 and 3 only")
-```
-
-2. **Wait for the user to respond** — do NOT proceed until they say yes
-3. **Execute only approved actions**, one at a time
-4. **Report each result** as it completes
-
-This ensures the user always knows exactly what will be changed and why before any mutation happens. Read-only queries (GAQL, get_campaigns, get_insights, etc.) can be run freely without approval.
-
-## Finding Quality Standards
-
-Every finding MUST include:
-- **Specific numbers**: actual spend, CPA, ROAS, impressions, clicks
-- **Comparison**: vs target, vs previous period, vs benchmark
-- **Clear action**: what exactly should be done
-- **Impact estimate**: expected monthly USD impact
-- **Action type**: categorize for approval routing
-
-Bad: "Campaign performance could be improved"
-Good: "Campaign 'Brand - US' CPA is $42.50 (68% above $25 target). Top 3 keywords consuming 40% of budget with 0 conversions. Pausing these keywords would save ~$1,200/month."
+- `google-ads-audit`, `seo-monitor`: use the connected accounts.
+- `seo-audit`, `landing-page-review`, `competitor-analysis`,
+  `lead-qualification`, `ad-copy-writer`: work without a Cogny account.
