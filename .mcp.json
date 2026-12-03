@@ -2,10 +2,7 @@
   "mcpServers": {
     "cogny": {
       "type": "http",
-      "url": "https://app.cogny.com/api/lite/mcp",
-      "headers": {
-        "Authorization": "Bearer ${COGNY_API_KEY}"
-      }
+      "url": "https://app.cogny.com/mcp"
     }
   }
 }
