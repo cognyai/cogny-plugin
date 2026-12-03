@@ -13,31 +13,31 @@ allowed-tools:
   - Read
   - Write
   # Optional: read live ads so new copy doesn't repeat angles already running (read-only)
-  - mcp__cogny__refresh_mcp_discovery
-  - mcp__cogny__list_integrations
-  - mcp__cogny__mcp__Google_Ads__tool_list_accessible_accounts
-  - mcp__cogny__mcp__Google_Ads__tool_execute_gaql
-  - mcp__cogny__mcp__Bing_Ads__tool_list_accounts
-  - mcp__cogny__mcp__Bing_Ads__tool_get_ad_groups
-  - mcp__cogny__mcp__Bing_Ads__tool_get_ads
-  - mcp__cogny__mcp__Meta_Ads__tool_list_ad_accounts
-  - mcp__cogny__mcp__Meta_Ads__tool_get_ads
-  - mcp__cogny__mcp__LinkedIn_Ads__tool_list_ad_accounts
-  - mcp__cogny__mcp__LinkedIn_Ads__tool_get_creatives
-  - mcp__cogny__mcp__TikTok_Ads__tool_list_advertisers
-  - mcp__cogny__mcp__TikTok_Ads__tool_get_ads
-  - mcp__cogny__mcp__Reddit_Ads__tool_list_ad_accounts
-  - mcp__cogny__mcp__Reddit_Ads__tool_get_ads
-  - mcp__cogny__mcp__Snapchat_Ads__tool_list_organizations
-  - mcp__cogny__mcp__Snapchat_Ads__tool_list_ad_accounts
-  - mcp__cogny__mcp__Snapchat_Ads__tool_get_creatives
-  - mcp__cogny__mcp__X_Ads__tool_list_ad_accounts
-  - mcp__cogny__mcp__X_Ads__tool_get_tweets
-  - mcp__cogny__mcp__X_Ads__tool_get_cards
-  - mcp__cogny__mcp__Apple_Search_Ads__tool_list_acls
-  - mcp__cogny__mcp__Apple_Search_Ads__tool_get_campaigns
-  - mcp__cogny__mcp__Apple_Search_Ads__tool_get_ad_groups
-  - mcp__cogny__mcp__Apple_Search_Ads__tool_get_targeting_keywords
+  - mcp__plugin_cogny_cogny__refresh_mcp_discovery
+  - mcp__plugin_cogny_cogny__list_integrations
+  - mcp__plugin_cogny_cogny__mcp__Google_Ads__tool_list_accessible_accounts
+  - mcp__plugin_cogny_cogny__mcp__Google_Ads__tool_execute_gaql
+  - mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_list_accounts
+  - mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_get_ad_groups
+  - mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_get_ads
+  - mcp__plugin_cogny_cogny__mcp__Meta_Ads__tool_list_ad_accounts
+  - mcp__plugin_cogny_cogny__mcp__Meta_Ads__tool_get_ads
+  - mcp__plugin_cogny_cogny__mcp__LinkedIn_Ads__tool_list_ad_accounts
+  - mcp__plugin_cogny_cogny__mcp__LinkedIn_Ads__tool_get_creatives
+  - mcp__plugin_cogny_cogny__mcp__TikTok_Ads__tool_list_advertisers
+  - mcp__plugin_cogny_cogny__mcp__TikTok_Ads__tool_get_ads
+  - mcp__plugin_cogny_cogny__mcp__Reddit_Ads__tool_list_ad_accounts
+  - mcp__plugin_cogny_cogny__mcp__Reddit_Ads__tool_get_ads
+  - mcp__plugin_cogny_cogny__mcp__Snapchat_Ads__tool_list_organizations
+  - mcp__plugin_cogny_cogny__mcp__Snapchat_Ads__tool_list_ad_accounts
+  - mcp__plugin_cogny_cogny__mcp__Snapchat_Ads__tool_get_creatives
+  - mcp__plugin_cogny_cogny__mcp__X_Ads__tool_list_ad_accounts
+  - mcp__plugin_cogny_cogny__mcp__X_Ads__tool_get_tweets
+  - mcp__plugin_cogny_cogny__mcp__X_Ads__tool_get_cards
+  - mcp__plugin_cogny_cogny__mcp__Apple_Search_Ads__tool_list_acls
+  - mcp__plugin_cogny_cogny__mcp__Apple_Search_Ads__tool_get_campaigns
+  - mcp__plugin_cogny_cogny__mcp__Apple_Search_Ads__tool_get_ad_groups
+  - mcp__plugin_cogny_cogny__mcp__Apple_Search_Ads__tool_get_targeting_keywords
 ---
 
 # Ad Copy Writer
@@ -58,7 +58,7 @@ Generate high-converting ad copy for Google, Microsoft, Meta, LinkedIn, TikTok, 
 | Product and competitor research | WebFetch / WebSearch | — | Always available |
 | Angles already running (enhanced when connected) | The target platform's ad MCP | Any other connected ad platform | Read-only; used to avoid repeating angles, never to edit ads |
 
-Pulling live ads per platform (tool names omit `mcp__cogny__mcp__<Prefix>__`):
+Pulling live ads per platform (tool names omit `mcp__plugin_cogny_cogny__mcp__<Prefix>__`):
 
 | Platform | Prefix | Read current copy |
 |----------|--------|-------------------|
@@ -92,7 +92,7 @@ WebSearch for competitors to understand:
 
 ### 2b. Enhanced when connected: read what's already running
 
-If the target platform is connected (check `mcp__cogny__list_integrations`), pull its active ads with the tool above. List the angles, claims and CTAs already in use, and mark the top performers by the platform's own CTR where available. Then write new copy that tests *different* angles, and say which existing angle each new variation is meant to beat. If nothing is connected, skip this step.
+If the target platform is connected (check `mcp__plugin_cogny_cogny__list_integrations`), pull its active ads with the tool above. List the angles, claims and CTAs already in use, and mark the top performers by the platform's own CTR where available. Then write new copy that tests *different* angles, and say which existing angle each new variation is meant to beat. If nothing is connected, skip this step.
 
 ### 3. Generate copy by platform
 

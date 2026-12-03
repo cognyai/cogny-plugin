@@ -1,0 +1,18 @@
+{
+  "name": "cogny",
+  "owner": {
+    "name": "Cogny",
+    "email": "support@cogny.com"
+  },
+  "metadata": {
+    "description": "The Cogny plugin: the Cogny marketing MCP server plus marketing skills.",
+    "version": "2.0.1"
+  },
+  "plugins": [
+    {
+      "name": "cogny",
+      "source": "./",
+      "description": "Marketing for your AI agent: the Cogny MCP server (Google Ads, Meta Ads, GA4, Search Console and 100+ marketing tools) plus skills for audits, SEO and research."
+    }
+  ]
+}

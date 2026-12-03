@@ -13,60 +13,60 @@ allowed-tools:
   - Read
   - Write
   # Search Console read-only tools (when connected via Cogny MCP)
-  - mcp__cogny__refresh_mcp_discovery
-  - mcp__cogny__mcp__Google_Search_Console__tool_list_properties
-  - mcp__cogny__mcp__Google_Search_Console__tool_get_search_analytics
-  - mcp__cogny__mcp__Google_Search_Console__tool_get_sitemaps
-  - mcp__cogny__mcp__Google_Search_Console__tool_inspect_url
+  - mcp__plugin_cogny_cogny__refresh_mcp_discovery
+  - mcp__plugin_cogny_cogny__mcp__Google_Search_Console__tool_list_properties
+  - mcp__plugin_cogny_cogny__mcp__Google_Search_Console__tool_get_search_analytics
+  - mcp__plugin_cogny_cogny__mcp__Google_Search_Console__tool_get_sitemaps
+  - mcp__plugin_cogny_cogny__mcp__Google_Search_Console__tool_inspect_url
   # Bing Webmaster read-only tools (when connected via Cogny MCP)
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_sites
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_traffic_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_url_submission_quota
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_keyword_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_crawl_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_link_counts
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_query_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_page_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_page_query_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_query_page_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_query_page_detail_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_crawl_issues
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_url_info
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_children_url_info
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_url_traffic_info
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_children_url_traffic_info
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_url_links
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_feeds
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_feed_details
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_query_traffic_stats
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_keyword
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_related_keywords
-  - mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_crawl_settings
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_sites
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_traffic_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_url_submission_quota
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_keyword_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_crawl_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_link_counts
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_query_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_page_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_page_query_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_query_page_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_query_page_detail_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_crawl_issues
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_url_info
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_children_url_info
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_url_traffic_info
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_children_url_traffic_info
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_url_links
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_feeds
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_feed_details
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_query_traffic_stats
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_keyword
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_related_keywords
+  - mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_crawl_settings
   # Provider discovery and recording findings (when connected via Cogny MCP)
-  - mcp__cogny__list_integrations
-  - mcp__cogny__create_ticket
-  - mcp__cogny__create_finding
+  - mcp__plugin_cogny_cogny__list_integrations
+  - mcp__plugin_cogny_cogny__create_ticket
+  - mcp__plugin_cogny_cogny__create_finding
   # Keywords, competitors, backlinks (read-only, when connected)
-  - mcp__cogny__mcp__Semrush__domain_overview
-  - mcp__cogny__mcp__Semrush__domain_organic_keywords
-  - mcp__cogny__mcp__Semrush__domain_organic_competitors
-  - mcp__cogny__mcp__Semrush__backlinks_overview
-  - mcp__cogny__mcp__Ahrefs__site_explorer_overview
-  - mcp__cogny__mcp__Ahrefs__organic_keywords
-  - mcp__cogny__mcp__Ahrefs__organic_competitors
-  - mcp__cogny__mcp__Ahrefs__top_pages
-  - mcp__cogny__mcp__Ahrefs__domain_rating
-  - mcp__cogny__mcp__Ahrefs__refdomains
-  - mcp__cogny__mcp__cogny-ahrefs-lite__tool_domain_rating
+  - mcp__plugin_cogny_cogny__mcp__Semrush__domain_overview
+  - mcp__plugin_cogny_cogny__mcp__Semrush__domain_organic_keywords
+  - mcp__plugin_cogny_cogny__mcp__Semrush__domain_organic_competitors
+  - mcp__plugin_cogny_cogny__mcp__Semrush__backlinks_overview
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__site_explorer_overview
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__organic_keywords
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__organic_competitors
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__top_pages
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__domain_rating
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__refdomains
+  - mcp__plugin_cogny_cogny__mcp__cogny-ahrefs-lite__tool_domain_rating
   # Live SERP and AI answer engines (read-only, metered in credits)
-  - mcp__cogny__mcp__cogny-brave-search__tool_brave_rank_check
-  - mcp__cogny__mcp__cogny-brave-search__tool_brave_search
-  - mcp__cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility
-  - mcp__cogny__mcp__cogny-ai-visibility__tool_get_ai_visibility_history
+  - mcp__plugin_cogny_cogny__mcp__cogny-brave-search__tool_brave_rank_check
+  - mcp__plugin_cogny_cogny__mcp__cogny-brave-search__tool_brave_search
+  - mcp__plugin_cogny_cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility
+  - mcp__plugin_cogny_cogny__mcp__cogny-ai-visibility__tool_get_ai_visibility_history
   # Ecommerce catalog (read-only, when connected)
-  - mcp__cogny__mcp__Shopify__tool_list_products
-  - mcp__cogny__mcp__Shopify__tool_list_pages
-  - mcp__cogny__mcp__Shopify__tool_list_collections
+  - mcp__plugin_cogny_cogny__mcp__Shopify__tool_list_products
+  - mcp__plugin_cogny_cogny__mcp__Shopify__tool_list_pages
+  - mcp__plugin_cogny_cogny__mcp__Shopify__tool_list_collections
 ---
 
 # SEO Audit
@@ -90,12 +90,12 @@ Every step runs on public data (WebFetch/WebSearch) with zero accounts. Connecte
 | AI answer engines | cogny-ai-visibility | — | — |
 | Product/collection pages | Shopify | — | sitemap.xml |
 
-If several answer the same job, report them side by side and name the provider on every number. If a tool you expect is missing, call `mcp__cogny__refresh_mcp_discovery` once. New tools only load after the client reconnects, so use the step's fallback for this run, mark that source ⚠ "needs reconnect", and tell the user to reconnect the Cogny MCP. Don't loop on refresh.
+If several answer the same job, report them side by side and name the provider on every number. If a tool you expect is missing, call `mcp__plugin_cogny_cogny__refresh_mcp_discovery` once. New tools only load after the client reconnects, so use the step's fallback for this run, mark that source ⚠ "needs reconnect", and tell the user to reconnect the Cogny MCP. Don't loop on refresh.
 
 ## Steps
 
 ### 0. Cogny check and providers
-If no `mcp__cogny__*` tools exist (no `list_integrations`, no `cogny_status`), print this once and run steps 1-6 on public data:
+If no `mcp__plugin_cogny_cogny__*` tools exist (no `list_integrations`, no `cogny_status`), print this once and run steps 1-6 on public data:
 
 ```
 SEO Audit can add live search data through Cogny's MCP gateway.
@@ -111,7 +111,7 @@ Without Cogny you can still: run the full audit on public data (curl, WebFetch, 
 
 Skip each connected-only row with one line, e.g. "Search Console: not connected (connecting adds real queries, CTR and index status)".
 
-If Cogny is connected, call `mcp__cogny__list_integrations`. Note which rows above are available and flag any integration whose `health_status` is not healthy. Then make one cheap read per integration (GSC `tool_list_properties`, Bing `tool_get_sites`): `health_status` misses revoked tokens, so a 401, Forbidden or scope error is 🔴 "reconnect <integration>", with no retry. Cogny-native servers (`cogny-brave-search`, `cogny-ai-visibility`, `cogny-ahrefs-lite`) don't appear in `list_integrations`; treat them as available if their tools load. A connected integration that fails gets "reconnect <integration> in Cogny"; one that isn't connected gets "connect <integration> in Cogny".
+If Cogny is connected, call `mcp__plugin_cogny_cogny__list_integrations`. Note which rows above are available and flag any integration whose `health_status` is not healthy. Then make one cheap read per integration (GSC `tool_list_properties`, Bing `tool_get_sites`): `health_status` misses revoked tokens, so a 401, Forbidden or scope error is 🔴 "reconnect <integration>", with no retry. Cogny-native servers (`cogny-brave-search`, `cogny-ai-visibility`, `cogny-ahrefs-lite`) don't appear in `list_integrations`; treat them as available if their tools load. A connected integration that fails gets "reconnect <integration> in Cogny"; one that isn't connected gets "connect <integration> in Cogny".
 
 Save downloaded files in the session scratchpad directory if your environment gives you one (else `D=$(mktemp -d)`), not `/tmp`. The commands below write to `$D`.
 
@@ -171,13 +171,13 @@ Use WebSearch to find:
 
 | Provider | Call | What it adds |
 |----------|------|--------------|
-| Search Console | `mcp__cogny__mcp__Google_Search_Console__tool_get_search_analytics` (`site_url`, `start_date`, `end_date`, `dimensions: ["query"]` then `["page"]`) and `tool_inspect_url` on the 3-5 key pages | Real queries, CTR, position, index status |
-| Bing Webmaster | `mcp__cogny__mcp__Bing_Webmaster_Tools__tool_get_query_stats`, `tool_get_crawl_issues`, `tool_get_link_counts` (all take `site_url`). `tool_get_link_counts` can come back empty; fall back to the `InLinks` field of `tool_get_crawl_stats`. If the query tools aren't loaded, use `tool_get_traffic_stats` and mark ⚠ "needs reconnect" | Bing/Copilot queries, crawl errors, inbound links. `tool_get_traffic_stats` returns one row per day: add up clicks and impressions per period (e.g. last 28 days vs the 28 before) and report the totals, never the raw rows. It has no reliable position, so write Bing position as n/a unless `tool_get_query_stats` gives one |
-| Semrush | `mcp__cogny__mcp__Semrush__domain_overview`, `domain_organic_keywords`, `domain_organic_competitors` (`domain`, `database` = market country code, e.g. `se`) | Keyword footprint, traffic estimate, organic competitors |
-| Ahrefs | `mcp__cogny__mcp__Ahrefs__site_explorer_overview`, `organic_keywords`, `top_pages`, `organic_competitors` (`target`, `country`) | Same jobs as Semrush; plus `domain_rating`, `refdomains` for authority |
-| cogny-ahrefs-lite | `mcp__cogny__mcp__cogny-ahrefs-lite__tool_domain_rating` (`target`) | DR when no Ahrefs account. Always write "Domain Rating by Ahrefs" next to the number |
-| cogny-brave-search | `mcp__cogny__mcp__cogny-brave-search__tool_brave_rank_check` (`domain`, `query`, `country`, `max_results: 20`) for 3-5 target terms. Larger `max_results` returns very large payloads; not in the top 20 is "20+" | Live position from an independent index (1 credit per call) |
-| cogny-ai-visibility | `mcp__cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility` (`prompt` written as a buyer asks, `brand`, `domain`, `competitors`) for 2-3 prompts | Whether ChatGPT, Claude, Gemini and Perplexity mention or cite the site. Metered: limit `engines` to save credits |
+| Search Console | `mcp__plugin_cogny_cogny__mcp__Google_Search_Console__tool_get_search_analytics` (`site_url`, `start_date`, `end_date`, `dimensions: ["query"]` then `["page"]`) and `tool_inspect_url` on the 3-5 key pages | Real queries, CTR, position, index status |
+| Bing Webmaster | `mcp__plugin_cogny_cogny__mcp__Bing_Webmaster_Tools__tool_get_query_stats`, `tool_get_crawl_issues`, `tool_get_link_counts` (all take `site_url`). `tool_get_link_counts` can come back empty; fall back to the `InLinks` field of `tool_get_crawl_stats`. If the query tools aren't loaded, use `tool_get_traffic_stats` and mark ⚠ "needs reconnect" | Bing/Copilot queries, crawl errors, inbound links. `tool_get_traffic_stats` returns one row per day: add up clicks and impressions per period (e.g. last 28 days vs the 28 before) and report the totals, never the raw rows. It has no reliable position, so write Bing position as n/a unless `tool_get_query_stats` gives one |
+| Semrush | `mcp__plugin_cogny_cogny__mcp__Semrush__domain_overview`, `domain_organic_keywords`, `domain_organic_competitors` (`domain`, `database` = market country code, e.g. `se`) | Keyword footprint, traffic estimate, organic competitors |
+| Ahrefs | `mcp__plugin_cogny_cogny__mcp__Ahrefs__site_explorer_overview`, `organic_keywords`, `top_pages`, `organic_competitors` (`target`, `country`) | Same jobs as Semrush; plus `domain_rating`, `refdomains` for authority |
+| cogny-ahrefs-lite | `mcp__plugin_cogny_cogny__mcp__cogny-ahrefs-lite__tool_domain_rating` (`target`) | DR when no Ahrefs account. Always write "Domain Rating by Ahrefs" next to the number |
+| cogny-brave-search | `mcp__plugin_cogny_cogny__mcp__cogny-brave-search__tool_brave_rank_check` (`domain`, `query`, `country`, `max_results: 20`) for 3-5 target terms. Larger `max_results` returns very large payloads; not in the top 20 is "20+" | Live position from an independent index (1 credit per call) |
+| cogny-ai-visibility | `mcp__plugin_cogny_cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility` (`prompt` written as a buyer asks, `brand`, `domain`, `competitors`) for 2-3 prompts | Whether ChatGPT, Claude, Gemini and Perplexity mention or cite the site. Metered: limit `engines` to save credits |
 
 Semrush and Ahrefs estimate traffic differently; never add them together.
 
@@ -187,7 +187,7 @@ Fetch 3-5 important pages (pricing, features), plus the blog index **and at leas
 - Content depth and keyword coverage
 - Internal linking to/from homepage
 
-**Ecommerce, enhanced when Shopify is connected:** pull `mcp__cogny__mcp__Shopify__tool_list_products` and `tool_list_collections` (`first: 50`) and check, across the whole catalog rather than a sample: missing or duplicate product titles/descriptions, collections with no description, draft products still linked from the sitemap. Report counts.
+**Ecommerce, enhanced when Shopify is connected:** pull `mcp__plugin_cogny_cogny__mcp__Shopify__tool_list_products` and `tool_list_collections` (`first: 50`) and check, across the whole catalog rather than a sample: missing or duplicate product titles/descriptions, collections with no description, draft products still linked from the sitemap. Report counts.
 
 ### 6. Report findings
 
