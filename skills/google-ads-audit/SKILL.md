@@ -8,24 +8,24 @@ platforms: [google-ads, microsoft-ads]
 user-invocable: true
 argument-hint: "[full|campaigns|budget|tracking|negatives]"
 allowed-tools:
-  - mcp__cogny__refresh_mcp_discovery
-  - mcp__cogny__mcp__Google_Ads__tool_list_accessible_accounts
-  - mcp__cogny__mcp__Google_Ads__tool_execute_gaql
-  - mcp__cogny__mcp__Google_Ads__tool_get_gaql_doc
-  - mcp__cogny__mcp__Google_Ads__tool_get_reporting_view_doc
-  - mcp__cogny__mcp__Bing_Ads__tool_list_accounts
-  - mcp__cogny__mcp__Bing_Ads__tool_get_campaigns
-  - mcp__cogny__mcp__Bing_Ads__tool_get_negative_keywords
-  - mcp__cogny__mcp__Bing_Ads__tool_get_report
-  - mcp__cogny__mcp__Google_Analytics_4__tool_list_account_summaries
-  - mcp__cogny__mcp__Google_Analytics_4__tool_run_report
-  - mcp__cogny__mcp__Google_Analytics_4__tool_list_conversion_events
-  - mcp__cogny__mcp__Shopify__tool_list_orders
-  - mcp__cogny__mcp__WooCommerce__get_sales_report
-  - mcp__cogny__mcp__WooCommerce__list_orders
-  - mcp__cogny__list_integrations
-  - mcp__cogny__create_finding
-  - mcp__cogny__create_ticket
+  - mcp__plugin_cogny_cogny__refresh_mcp_discovery
+  - mcp__plugin_cogny_cogny__mcp__Google_Ads__tool_list_accessible_accounts
+  - mcp__plugin_cogny_cogny__mcp__Google_Ads__tool_execute_gaql
+  - mcp__plugin_cogny_cogny__mcp__Google_Ads__tool_get_gaql_doc
+  - mcp__plugin_cogny_cogny__mcp__Google_Ads__tool_get_reporting_view_doc
+  - mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_list_accounts
+  - mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_get_campaigns
+  - mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_get_negative_keywords
+  - mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_get_report
+  - mcp__plugin_cogny_cogny__mcp__Google_Analytics_4__tool_list_account_summaries
+  - mcp__plugin_cogny_cogny__mcp__Google_Analytics_4__tool_run_report
+  - mcp__plugin_cogny_cogny__mcp__Google_Analytics_4__tool_list_conversion_events
+  - mcp__plugin_cogny_cogny__mcp__Shopify__tool_list_orders
+  - mcp__plugin_cogny_cogny__mcp__WooCommerce__get_sales_report
+  - mcp__plugin_cogny_cogny__mcp__WooCommerce__list_orders
+  - mcp__plugin_cogny_cogny__list_integrations
+  - mcp__plugin_cogny_cogny__create_finding
+  - mcp__plugin_cogny_cogny__create_ticket
   - WebFetch
   - WebSearch
 ---
@@ -51,7 +51,7 @@ add its overview, pacing and waste numbers as a separate block. Never sum the tw
 
 ## Step 0: Cogny check
 
-If no `mcp__cogny__*` tools exist (no `list_integrations`, no `cogny_status`), print this and stop:
+If no `mcp__plugin_cogny_cogny__*` tools exist (no `list_integrations`, no `cogny_status`), print this and stop:
 
 ```
 Google Ads Audit needs your marketing data through Cogny's MCP gateway.
@@ -65,7 +65,7 @@ Google Ads Audit needs your marketing data through Cogny's MCP gateway.
 Nothing to run without Cogny.
 ```
 
-If Cogny is connected but `mcp__cogny__mcp__Google_Ads__tool_execute_gaql` is missing, say
+If Cogny is connected but `mcp__plugin_cogny_cogny__mcp__Google_Ads__tool_execute_gaql` is missing, say
 "connect Google Ads in Cogny" (or "reconnect Google Ads in Cogny" if it's listed but unhealthy
 or a read returns 401/permission denied) and stop. Do not guess at numbers.
 
@@ -122,7 +122,7 @@ ORDER BY metrics.cost_micros DESC
 Build a per-channel-type summary (Search / Performance Max / Shopping / Display /
 Video / Demand Gen): total spend, conversions, CPA, ROAS (`conversions_value / cost`).
 
-**Microsoft Ads (if connected):** `mcp__cogny__mcp__Bing_Ads__tool_list_accounts`, then
+**Microsoft Ads (if connected):** `mcp__plugin_cogny_cogny__mcp__Bing_Ads__tool_list_accounts`, then
 `tool_get_campaigns` (`account_id`, `campaign_types: ["Search", "Shopping", "PerformanceMax", "Audience"]`)
 and `tool_get_report` (`account_id` from `tool_list_accounts`, `report_type: "campaign"`,
 `start_date`, `end_date`). Every `tool_get_report` call needs `account_id`. Build the same
@@ -190,9 +190,9 @@ Flag (each must be backed by a number from 3b, not a guess from 3a):
 - `REMOVED` / `HIDDEN` actions still receiving conversions.
 
 **3d. Enhanced when connected: check against real sales.** For ecommerce, pull the
-same 30 days from the store: Shopify `mcp__cogny__mcp__Shopify__tool_list_orders`
+same 30 days from the store: Shopify `mcp__plugin_cogny_cogny__mcp__Shopify__tool_list_orders`
 (`query_filter: "created_at:>=YYYY-MM-DD financial_status:paid"`, paginate with `after`)
-or WooCommerce `mcp__cogny__mcp__WooCommerce__get_sales_report` (`date_min`, `date_max`).
+or WooCommerce `mcp__plugin_cogny_cogny__mcp__WooCommerce__get_sales_report` (`date_min`, `date_max`).
 For lead gen or as a second view, find the property with GA4 `tool_list_account_summaries`,
 then `tool_run_report` (`property_id`, `date_ranges`,
 `dimensions: ["sessionGoogleAdsCampaignName"]`, `metrics: ["sessions", "keyEvents", "purchaseRevenue"]`).
@@ -344,7 +344,7 @@ Run next: [the campaign-type skill for the highest-spend type]
 
 ### 8. Record findings
 
-For every actionable issue, call `mcp__cogny__create_finding`:
+For every actionable issue, call `mcp__plugin_cogny_cogny__create_finding`:
 
 ```json
 {

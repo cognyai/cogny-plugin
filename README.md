@@ -35,8 +35,15 @@ The last five work without a Cogny account.
 **Cursor**: install Cogny from the marketplace, or add this repository as a
 plugin.
 
-**Claude Code**: add this repository as a plugin marketplace source and
-install `cogny`.
+**Claude Code**:
+
+```
+/plugin marketplace add cognyai/cogny-plugin
+/plugin install cogny@cogny
+```
+
+The first time a Cogny tool is used, run `/mcp` and sign in to the `cogny`
+server.
 
 **Any other MCP client**: add the server by hand:
 
@@ -59,6 +66,7 @@ Then run the `cogny` skill, or ask your agent to "check my Cogny status".
   https://cogny.com/pricing
 - Every tool, listed by integration: https://cogny.com/integrations/tools
 - Docs: https://cogny.com/docs/mcp
+- Privacy: https://cogny.com/privacy
 
 ## One repository, several clients
 

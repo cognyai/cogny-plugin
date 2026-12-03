@@ -13,18 +13,18 @@ allowed-tools:
   - Read
   - Write
   # Optional, when Cogny MCP is connected (all read-only)
-  - mcp__cogny__refresh_mcp_discovery
-  - mcp__cogny__list_integrations
-  - mcp__cogny__mcp__Microsoft_Clarity__get_live_insights
-  - mcp__cogny__mcp__Microsoft_Clarity__get_insights_history
-  - mcp__cogny__mcp__Microsoft_Clarity__get_api_quota
-  - mcp__cogny__mcp__Google_Analytics_4__tool_list_account_summaries
-  - mcp__cogny__mcp__Google_Analytics_4__tool_run_report
-  - mcp__cogny__mcp__Google_Analytics_4__tool_list_conversion_events
-  - mcp__cogny__mcp__Plausible__breakdown
-  - mcp__cogny__mcp__Plausible__query
-  - mcp__cogny__mcp__GrowthBook__list_experiments
-  - mcp__cogny__mcp__GrowthBook__get_experiment_results
+  - mcp__plugin_cogny_cogny__refresh_mcp_discovery
+  - mcp__plugin_cogny_cogny__list_integrations
+  - mcp__plugin_cogny_cogny__mcp__Microsoft_Clarity__get_live_insights
+  - mcp__plugin_cogny_cogny__mcp__Microsoft_Clarity__get_insights_history
+  - mcp__plugin_cogny_cogny__mcp__Microsoft_Clarity__get_api_quota
+  - mcp__plugin_cogny_cogny__mcp__Google_Analytics_4__tool_list_account_summaries
+  - mcp__plugin_cogny_cogny__mcp__Google_Analytics_4__tool_run_report
+  - mcp__plugin_cogny_cogny__mcp__Google_Analytics_4__tool_list_conversion_events
+  - mcp__plugin_cogny_cogny__mcp__Plausible__breakdown
+  - mcp__plugin_cogny_cogny__mcp__Plausible__query
+  - mcp__plugin_cogny_cogny__mcp__GrowthBook__list_experiments
+  - mcp__plugin_cogny_cogny__mcp__GrowthBook__get_experiment_results
 ---
 
 # Landing Page Review
@@ -103,12 +103,12 @@ Fetch the largest few assets with the same `-w "%{size_download}"` call and sum 
 ### 5b. Measured behavior (enhanced when connected)
 If Cogny isn't connected, skip this and note what connecting adds: real conversion rates by device and source (GA4/Plausible), where visitors get stuck (Clarity), and what was already tested (GrowthBook).
 
-Call `mcp__cogny__list_integrations` once and skip whatever isn't connected.
+Call `mcp__plugin_cogny_cogny__list_integrations` once and skip whatever isn't connected.
 
-- **GA4:** `mcp__cogny__mcp__Google_Analytics_4__tool_run_report` with `property_id`, `date_ranges` (last 28 days), `dimensions: ["landingPagePlusQueryString", "deviceCategory", "sessionSourceMedium"]`, `metrics: ["sessions", "engagementRate", "keyEvents", "sessionKeyEventRate"]`, filtered to the page path. Check `tool_list_conversion_events` so you know which key events count.
-- **Plausible:** `mcp__cogny__mcp__Plausible__breakdown` (`site_id`, `dimension: "visit:entry_page"`, `metrics: ["visitors", "bounce_rate", "conversion_rate"]`, `date_range: "30d"`). Conversion rate needs a goal filter, e.g. `filters: [["is", "event:goal", ["Signup"]]]`.
-- **Clarity:** call `mcp__cogny__mcp__Microsoft_Clarity__get_api_quota` first (10 requests/day), then `get_live_insights` with `num_of_days: 3`, `dimensions: ["URL", "Device"]`, `metrics: ["Scroll Depth", "Rage Click Count", "Dead Click Count", "Quickback Click"]`. Dead clicks on a non-link element or a scroll depth that ends above the CTA are direct evidence for a top-5 change. Heatmaps and recordings aren't in the API; tell the user where to look in Clarity.
-- **GrowthBook:** `mcp__cogny__mcp__GrowthBook__list_experiments`, then `get_experiment_results` for any experiment on this page. Don't recommend a variant that already lost.
+- **GA4:** `mcp__plugin_cogny_cogny__mcp__Google_Analytics_4__tool_run_report` with `property_id`, `date_ranges` (last 28 days), `dimensions: ["landingPagePlusQueryString", "deviceCategory", "sessionSourceMedium"]`, `metrics: ["sessions", "engagementRate", "keyEvents", "sessionKeyEventRate"]`, filtered to the page path. Check `tool_list_conversion_events` so you know which key events count.
+- **Plausible:** `mcp__plugin_cogny_cogny__mcp__Plausible__breakdown` (`site_id`, `dimension: "visit:entry_page"`, `metrics: ["visitors", "bounce_rate", "conversion_rate"]`, `date_range: "30d"`). Conversion rate needs a goal filter, e.g. `filters: [["is", "event:goal", ["Signup"]]]`.
+- **Clarity:** call `mcp__plugin_cogny_cogny__mcp__Microsoft_Clarity__get_api_quota` first (10 requests/day), then `get_live_insights` with `num_of_days: 3`, `dimensions: ["URL", "Device"]`, `metrics: ["Scroll Depth", "Rage Click Count", "Dead Click Count", "Quickback Click"]`. Dead clicks on a non-link element or a scroll depth that ends above the CTA are direct evidence for a top-5 change. Heatmaps and recordings aren't in the API; tell the user where to look in Clarity.
+- **GrowthBook:** `mcp__plugin_cogny_cogny__mcp__GrowthBook__list_experiments`, then `get_experiment_results` for any experiment on this page. Don't recommend a variant that already lost.
 
 Mobile vs desktop gaps from this data take priority over heuristic scores in step 7.
 

@@ -13,21 +13,21 @@ allowed-tools:
   - Read
   - Write
   # Optional, when Cogny MCP is connected (all read-only)
-  - mcp__cogny__refresh_mcp_discovery
-  - mcp__cogny__list_integrations
-  - mcp__cogny__mcp__Semrush__domain_overview
-  - mcp__cogny__mcp__Semrush__domain_organic_competitors
-  - mcp__cogny__mcp__Semrush__domain_organic_keywords
-  - mcp__cogny__mcp__Semrush__domain_paid_keywords
-  - mcp__cogny__mcp__Ahrefs__organic_competitors
-  - mcp__cogny__mcp__Ahrefs__organic_keywords
-  - mcp__cogny__mcp__Ahrefs__top_pages
-  - mcp__cogny__mcp__Ahrefs__batch_analysis
-  - mcp__cogny__mcp__cogny-ahrefs-lite__tool_domain_rating
-  - mcp__cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility
-  - mcp__cogny__mcp__cogny-ai-visibility__tool_get_ai_visibility_history
-  - mcp__cogny__mcp__cogny-brave-search__tool_brave_search
-  - mcp__cogny__mcp__cogny-brave-search__tool_brave_news
+  - mcp__plugin_cogny_cogny__refresh_mcp_discovery
+  - mcp__plugin_cogny_cogny__list_integrations
+  - mcp__plugin_cogny_cogny__mcp__Semrush__domain_overview
+  - mcp__plugin_cogny_cogny__mcp__Semrush__domain_organic_competitors
+  - mcp__plugin_cogny_cogny__mcp__Semrush__domain_organic_keywords
+  - mcp__plugin_cogny_cogny__mcp__Semrush__domain_paid_keywords
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__organic_competitors
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__organic_keywords
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__top_pages
+  - mcp__plugin_cogny_cogny__mcp__Ahrefs__batch_analysis
+  - mcp__plugin_cogny_cogny__mcp__cogny-ahrefs-lite__tool_domain_rating
+  - mcp__plugin_cogny_cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility
+  - mcp__plugin_cogny_cogny__mcp__cogny-ai-visibility__tool_get_ai_visibility_history
+  - mcp__plugin_cogny_cogny__mcp__cogny-brave-search__tool_brave_search
+  - mcp__plugin_cogny_cogny__mcp__cogny-brave-search__tool_brave_news
 ---
 
 # Competitor Analysis
@@ -62,7 +62,7 @@ If given a category: WebSearch for "best [category] [current year]" (take the ye
 
 Build a list of 4-6 key competitors.
 
-**Enhanced when connected:** If Cogny isn't connected, skip this and note what connecting adds (keyword-overlap competitors from Semrush/Ahrefs). Otherwise call `mcp__cogny__list_integrations` once: `mcp__cogny__mcp__Semrush__domain_organic_competitors` (`domain`, `database` = market country code) or `mcp__cogny__mcp__Ahrefs__organic_competitors` (`target`, `country`) returns the domains that actually compete for the same keywords. Merge with the WebSearch list and say which competitors only show up in one of them (search competitors you didn't know about are often the finding).
+**Enhanced when connected:** If Cogny isn't connected, skip this and note what connecting adds (keyword-overlap competitors from Semrush/Ahrefs). Otherwise call `mcp__plugin_cogny_cogny__list_integrations` once: `mcp__plugin_cogny_cogny__mcp__Semrush__domain_organic_competitors` (`domain`, `database` = market country code) or `mcp__plugin_cogny_cogny__mcp__Ahrefs__organic_competitors` (`target`, `country`) returns the domains that actually compete for the same keywords. Merge with the WebSearch list and say which competitors only show up in one of them (search competitors you didn't know about are often the finding).
 
 ### 2. Analyze each competitor's positioning
 For each competitor, WebFetch their homepage and key pages:
@@ -72,7 +72,7 @@ For each competitor, WebFetch their homepage and key pages:
 - **Pricing**: What's the price point and model?
 - **Social proof**: Customer logos, testimonials, case studies
 - **Recent moves:** WebSearch `"<competitor>" news`, `"<competitor>" announces`, `"<competitor>" funding OR launch OR pricing [current year]`, plus their own blog/changelog/press page via WebFetch. Keep only items with a date in the last ~3 months and cite the date.
-  - *Enhanced:* if Cogny isn't connected, skip this and note what connecting adds. Otherwise `mcp__cogny__mcp__cogny-brave-search__tool_brave_news` (`query: "<competitor>"`, `freshness: "pm"`) gives dated launch, funding and pricing news from the last month
+  - *Enhanced:* if Cogny isn't connected, skip this and note what connecting adds. Otherwise `mcp__plugin_cogny_cogny__mcp__cogny-brave-search__tool_brave_news` (`query: "<competitor>"`, `freshness: "pm"`) gives dated launch, funding and pricing news from the last month
 
 ### 3. Analyze their search presence
 WebSearch for key terms in the market:
@@ -81,10 +81,10 @@ WebSearch for key terms in the market:
 - Are they running Google Ads on brand/competitor terms? WebSearch can't see ads. Check the Google Ads Transparency Center (https://adstransparency.google.com, search the advertiser name) for whether they run ads and sample creatives; it doesn't show keywords, so brand-term bidding stays **unverified** unless the user runs the search themselves or Semrush is connected.
 
 **Enhanced when connected:** If Cogny isn't connected, skip this and note what connecting adds (keyword/traffic estimates, paid keywords, Domain Rating, AI-answer share of voice).
-- **Organic:** `mcp__cogny__mcp__Semrush__domain_overview` per competitor (`domain`, `database`) for keywords and traffic; `domain_organic_keywords` (`display_limit: 50`) for what they rank on. Ahrefs: `organic_keywords` and `top_pages` (`target`, `country`) show which pages earn the traffic, which tells you their content strategy.
-- **Paid:** `mcp__cogny__mcp__Semrush__domain_paid_keywords` (`domain`, `database`). Flag competitors bidding on your brand and the terms everyone bids on.
-- **Authority:** `mcp__cogny__mcp__Ahrefs__batch_analysis` (`targets`: all competitor domains, `country`); without Ahrefs, `mcp__cogny__mcp__cogny-ahrefs-lite__tool_domain_rating` (`target`) per domain.
-- **AI answers:** `mcp__cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility` for 2-3 category prompts a buyer would type ("best [category] for [segment]"), with `brand`, `domain` and `competitors`. Each check costs credits; set `engines` to limit it. If prompts were checked before, `tool_get_ai_visibility_history` (free) shows the trend.
+- **Organic:** `mcp__plugin_cogny_cogny__mcp__Semrush__domain_overview` per competitor (`domain`, `database`) for keywords and traffic; `domain_organic_keywords` (`display_limit: 50`) for what they rank on. Ahrefs: `organic_keywords` and `top_pages` (`target`, `country`) show which pages earn the traffic, which tells you their content strategy.
+- **Paid:** `mcp__plugin_cogny_cogny__mcp__Semrush__domain_paid_keywords` (`domain`, `database`). Flag competitors bidding on your brand and the terms everyone bids on.
+- **Authority:** `mcp__plugin_cogny_cogny__mcp__Ahrefs__batch_analysis` (`targets`: all competitor domains, `country`); without Ahrefs, `mcp__plugin_cogny_cogny__mcp__cogny-ahrefs-lite__tool_domain_rating` (`target`) per domain.
+- **AI answers:** `mcp__plugin_cogny_cogny__mcp__cogny-ai-visibility__tool_check_ai_visibility` for 2-3 category prompts a buyer would type ("best [category] for [segment]"), with `brand`, `domain` and `competitors`. Each check costs credits; set `engines` to limit it. If prompts were checked before, `tool_get_ai_visibility_history` (free) shows the trend.
 
 ### 4. Identify market gaps
 Compare across all competitors:

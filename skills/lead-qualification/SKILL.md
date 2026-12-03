@@ -13,16 +13,16 @@ allowed-tools:
   - Read
   - Write
   # Optional, when a Cogny workspace is connected (all read-only)
-  - mcp__cogny__refresh_mcp_discovery
-  - mcp__cogny__list_integrations
-  - mcp__cogny__mcp__HubSpot__search_crm_objects
-  - mcp__cogny__mcp__Upsales__list_contacts
-  - mcp__cogny__mcp__Upsales__list_accounts
-  - mcp__cogny__mcp__Upsales__list_orders
-  - mcp__cogny__mcp__Pipedrive__list_deals
-  - mcp__cogny__mcp__Pipedrive__list_organizations
-  - mcp__cogny__mcp__app-fibbler-co__get_company_engagement
-  - mcp__cogny__mcp__app-fibbler-co__get_influenced_deals
+  - mcp__plugin_cogny_cogny__refresh_mcp_discovery
+  - mcp__plugin_cogny_cogny__list_integrations
+  - mcp__plugin_cogny_cogny__mcp__HubSpot__search_crm_objects
+  - mcp__plugin_cogny_cogny__mcp__Upsales__list_contacts
+  - mcp__plugin_cogny_cogny__mcp__Upsales__list_accounts
+  - mcp__plugin_cogny_cogny__mcp__Upsales__list_orders
+  - mcp__plugin_cogny_cogny__mcp__Pipedrive__list_deals
+  - mcp__plugin_cogny_cogny__mcp__Pipedrive__list_organizations
+  - mcp__plugin_cogny_cogny__mcp__app-fibbler-co__get_company_engagement
+  - mcp__plugin_cogny_cogny__mcp__app-fibbler-co__get_influenced_deals
 ---
 
 # Lead Qualification
@@ -36,7 +36,7 @@ Research a lead or list of leads to determine ICP fit, company details, and deal
 
 ## Works with
 
-Runs on public web research alone. If a Cogny workspace is connected, it adds first-party signals; call `mcp__cogny__list_integrations` once to see what's there. If it isn't, skip the connected rows and say what connecting adds.
+Runs on public web research alone. If a Cogny workspace is connected, it adds first-party signals; call `mcp__plugin_cogny_cogny__list_integrations` once to see what's there. If it isn't, skip the connected rows and say what connecting adds.
 
 | Job | Primary | Also answers it | What it adds |
 |-----|---------|-----------------|--------------|
@@ -75,8 +75,8 @@ WebFetch the company website if found:
 
 If Cogny isn't connected, skip this and note what connecting adds (whether the lead is already a customer, has an open or lost deal, or has been engaging with your LinkedIn ads).
 
-- **CRM match.** HubSpot: `mcp__cogny__mcp__HubSpot__search_crm_objects` on `contacts` (filter `email` EQ the lead's email) and on `companies` (filter `domain` EQ the email domain). Upsales: `list_contacts(filters: [{"field": "email", "comparator": "eq", "value": "<email>"}])`, then `list_orders(filters: [{"field": "client.id", "comparator": "eq", "value": <account id>}])` for history. Pipedrive: page `mcp__cogny__mcp__Pipedrive__list_organizations` and match on name/domain, then `list_deals` with that `org_id`. Report: existing customer, open deal, closed-lost (with reason if present), or not found.
-- **Ad engagement (Fibbler).** `mcp__cogny__mcp__app-fibbler-co__get_company_engagement(company_search: "<company>", time_period: "90d")` shows whether the company has been seeing and engaging with LinkedIn ads; `get_influenced_deals` tells you if it already sits in influenced pipeline. Treat engagement as a warmth signal, not intent.
+- **CRM match.** HubSpot: `mcp__plugin_cogny_cogny__mcp__HubSpot__search_crm_objects` on `contacts` (filter `email` EQ the lead's email) and on `companies` (filter `domain` EQ the email domain). Upsales: `list_contacts(filters: [{"field": "email", "comparator": "eq", "value": "<email>"}])`, then `list_orders(filters: [{"field": "client.id", "comparator": "eq", "value": <account id>}])` for history. Pipedrive: page `mcp__plugin_cogny_cogny__mcp__Pipedrive__list_organizations` and match on name/domain, then `list_deals` with that `org_id`. Report: existing customer, open deal, closed-lost (with reason if present), or not found.
+- **Ad engagement (Fibbler).** `mcp__plugin_cogny_cogny__mcp__app-fibbler-co__get_company_engagement(company_search: "<company>", time_period: "90d")` shows whether the company has been seeing and engaging with LinkedIn ads; `get_influenced_deals` tells you if it already sits in influenced pipeline. Treat engagement as a warmth signal, not intent.
 
 Never write to the CRM from this skill. If the user wants the lead created or updated, tell them which record to change.
 
