@@ -21,6 +21,10 @@ other clients that load agent plugins.
 | MCP server | `mcp.json` | Connects your agent to Cogny |
 | `cogny` skill | `skills/cogny` | Where to start: status, connected accounts, finding tools |
 | `google-ads-audit` | `skills/google-ads-audit` | Account audit ranked by estimated impact (needs Google Ads connected) |
+| `meta-ads-audit` | `skills/meta-ads-audit` | Facebook and Instagram account audit: structure, spend, audiences, creative, tracking (needs Meta Ads connected) |
+| `linkedin-ads-audit` | `skills/linkedin-ads-audit` | LinkedIn Ads account audit (needs LinkedIn Ads connected) |
+| `ga4-audit` | `skills/ga4-audit` | GA4 configuration and data-quality audit (needs GA4 connected) |
+| `gtm-audit` | `skills/gtm-audit` | Tag Manager container audit (needs Google Tag Manager connected) |
 | `seo-monitor` | `skills/seo-monitor` | Rankings, queries and indexing (needs Search Console connected) |
 | `seo-audit` | `skills/seo-audit` | Technical and content SEO review of any site |
 | `landing-page-review` | `skills/landing-page-review` | Conversion review of a page |
@@ -56,6 +60,14 @@ server.
 ```
 
 Then run the `cogny` skill, or ask your agent to "check my Cogny status".
+
+## More on Cogny Cloud
+
+This plugin works while your agent is open. On [Cogny Cloud](https://cogny.com/cloud),
+Cogny's own agents also work on a schedule: loops and automations that produce
+recurring reports, find opportunities, create tickets and carry them out, and
+measure each result. Start with the plugin; move to Cloud when you want the
+work to keep running without you.
 
 ## Good to know
 
